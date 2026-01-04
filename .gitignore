@@ -1,0 +1,19 @@
+# --- Entorns Virtuals ---
+venv/
+env/
+.env
+.venv/
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+
+# --- Jupyter Notebooks ---
+.ipynb_checkpoints/
+
+# --- IDEs i Sistema Operatiu ---
+.vscode/
+.idea/
+.DS_Store
+desktop.ini

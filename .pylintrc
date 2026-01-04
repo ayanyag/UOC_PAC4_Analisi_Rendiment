@@ -1,0 +1,35 @@
+[MAIN]
+# No analitzem fitxers que no siguin Python pur o carpetes irrellevants
+ignore=CVS,.git,.ipynb_checkpoints,venv,env
+
+[MESSAGES CONTROL]
+# Deshabilitem missatges específics que en Data Science solen ser "falsos positius" o massa estrictes
+# C0103: Noms de variables curts (ho gestionem a la secció BASIC)
+# R0903: Too few public methods (moltes classes d'ETL només tenen 1 mètode i és correcte)
+disable=R0903
+
+[FORMAT]
+# Màxim de caràcters per línia.
+# El PEP8 clàssic diu 79, però en Data Science (DataFrames amples) l'estàndard de la indústria és 100 o 120.
+max-line-length=100
+
+[BASIC]
+# Afegim excepcions per a noms de variables molt comuns que Pylint sol marcar com a error per ser massa curts.
+# i, j, k: Iteradors
+# ex, Run, _: Excepcions i variables d'un sol ús
+# df: DataFrame (Pandas)
+# x, y: Coordenades o Features/Target
+# ax, fig: Objectes de Matplotlib
+# f: File handles
+good-names=i,j,k,ex,Run,_,df,x,y,X,Y,ax,fig,f,id,np,pd
+
+[DESIGN]
+# Augmentem lleugerament els límits de complexitat per permetre funcions d'ETL una mica més denses
+max-args=6
+max-attributes=10
+max-locals=20
+
+[SIMILARITIES]
+# Ignorem importacions i docstrings a l'hora de buscar codi duplicat
+ignore-imports=yes
+ignore-docstrings=yes

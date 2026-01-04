@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module ex4_analysis</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title">ex4_analysis</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:c%3A%5Cusers%5Cayany%5Conedrive%5Cdocumentos%5Cuoc%5Cprogramacio_dades_pac4%5Csrc%5Cmodules%5Cex4_analysis.py">c:\users\ayany\onedrive\documentos\uoc\programacio_dades_pac4\src\modules\ex4_analysis.py</a></td></tr></table>
+    <p><span class="code">Mòdul&nbsp;d'anàlisi&nbsp;de&nbsp;dades&nbsp;(Exercici&nbsp;4).<br>
+&nbsp;<br>
+Generació&nbsp;d'informes&nbsp;automàtics&nbsp;en&nbsp;format&nbsp;JSON&nbsp;amb&nbsp;estadístiques&nbsp;descriptives,<br>
+anàlisi&nbsp;de&nbsp;tendències&nbsp;i&nbsp;rànquing&nbsp;de&nbsp;branques.<br>
+&nbsp;<br>
+Assignatura:&nbsp;Programació&nbsp;per&nbsp;a&nbsp;la&nbsp;Ciència&nbsp;de&nbsp;Dades&nbsp;-&nbsp;PAC4<br>
+Autor:&nbsp;Ayany&nbsp;Alvarado&nbsp;Graveran<br>
+Data:&nbsp;Gener&nbsp;2026</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
+    
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="json.html">json</a><br>
+</td><td class="multicolumn"><a href="numpy.html">numpy</a><br>
+</td><td class="multicolumn"><a href="os.html">os</a><br>
+</td><td class="multicolumn"><a href="pandas.html">pandas</a><br>
+</td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor functions-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Functions</strong></td></tr>
+    
+<tr><td class="decor functions-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt><a name="-analyze_dataset"><strong>analyze_dataset</strong></a>(df: pandas.core.frame.DataFrame) -&gt; None</dt><dd><span class="code">Realitzem&nbsp;una&nbsp;anàlisi&nbsp;estadística&nbsp;del&nbsp;dataset&nbsp;i&nbsp;generem&nbsp;un&nbsp;informe&nbsp;JSON.<br>
+&nbsp;<br>
+Inclou:<br>
+-&nbsp;4.1&nbsp;Metadata<br>
+-&nbsp;4.2&nbsp;Estadístiques&nbsp;globales<br>
+-&nbsp;4.3&nbsp;Anàlisi&nbsp;per&nbsp;Branca<br>
+-&nbsp;4.4&nbsp;Rankings<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;df&nbsp;(pd.DataFrame):&nbsp;DataFrame&nbsp;combinat&nbsp;amb&nbsp;les&nbsp;dades&nbsp;netejades.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;None:&nbsp;Desem&nbsp;l'informe&nbsp;generat&nbsp;a&nbsp;la&nbsp;carpeta&nbsp;src/report.</span></dd></dl>
+ <dl><dt><a name="-save_report"><strong>save_report</strong></a>(
+    report_data: Dict[str, Any],
+    filename: str = 'analisi_estadistic.json'
+) -&gt; None</dt><dd><span class="code">Desem&nbsp;el&nbsp;diccionari&nbsp;de&nbsp;l'informe&nbsp;generat&nbsp;a&nbsp;la&nbsp;carpeta&nbsp;src/report/.<br>
+Creem&nbsp;el&nbsp;directori&nbsp;si&nbsp;no&nbsp;existeix.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;report_data&nbsp;(Dict[str,&nbsp;Any]):&nbsp;Dades&nbsp;de&nbsp;l'informe.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;filename&nbsp;(str):&nbsp;Nom&nbsp;del&nbsp;fitxer&nbsp;de&nbsp;sortida.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;None</span></dd></dl>
+</td></tr></table><p>
+<table class="section">
+<tr class="decor data-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Data</strong></td></tr>
+    
+<tr><td class="decor data-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><strong>Dict</strong> = typing.Dict<br>
+<strong>List</strong> = typing.List</td></tr></table>
+</body></html>
