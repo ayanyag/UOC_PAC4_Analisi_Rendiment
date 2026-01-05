@@ -52,9 +52,9 @@ def get_dataset_path(user_path: Optional[str] = None) -> str:
 
     if path:
         return path
-    else:
-        print(f"Error: L'opció '{choice}' no és vàlida. Heu de triar '1' o '2'.")
-        return ""
+
+    print(f"Error: L'opció '{choice}' no és vàlida. Heu de triar '1' o '2'.")
+    return ""
 
 
 def load_dataset(file_path: str) -> pd.DataFrame:
@@ -71,12 +71,12 @@ def load_dataset(file_path: str) -> pd.DataFrame:
     # Si es proporciona una ruta invalida, retornem un DataFrame buit.
     if not file_path:
         return pd.DataFrame()
-    
+
     try:
         # Intentem carregar el fitxer Excel.
         df: pd.DataFrame = pd.read_excel(file_path)
         return df
-    
+
     except FileNotFoundError:
         print(f"ERROR: No s'ha trobat el fitxer a '{file_path}'.")
         return pd.DataFrame()

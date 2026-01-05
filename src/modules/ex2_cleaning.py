@@ -78,7 +78,7 @@ def perform_cleaning(
     return df_merged
 
 
-# 2.3. Agrupació de dades per característiques comunes (mitjana per branca). 
+# 2.3. Agrupació de dades per característiques comunes (mitjana per branca).
 def group_data(df: pd.DataFrame, target_col: str) -> pd.DataFrame:
     """
     Agrupem les files que comparteixen característiques clau (Branca, Curs,

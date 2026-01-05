@@ -87,6 +87,22 @@ coverage report -m
 La documentació tècnica detallada del codi (docstrings) es troba disponible
 en format HTML a la carpeta doc/.
 
-Autor: Ayany Alvarado Graveran
-Data: Gener 2026
-Llicència: MIT License
+## Referències i Bibliografia
+
+Per al desenvolupament d'aquest paquet de programari s'han consultat les següents fonts oficials i documentació tècnica:
+
+- **Python Software Foundation.** (2025). _Python 3.12 Documentation: The Python Standard Library_. Recuperat de [https://docs.python.org/3/](https://docs.python.org/3/)
+- **Python Software Foundation.** (2020). _unittest — Unit testing framework_. Recuperat de [https://docs.python.org/3.8/library/unittest.html#unittest.TestCase.debug](https://docs.python.org/3.8/library/unittest.html#unittest.TestCase.debug)
+- **Python Packaging Authority (PyPA).** (2025). _Setuptools Documentation_. Recuperat de [https://setuptools.pypa.io/en/latest/setuptools.html](https://setuptools.pypa.io/en/latest/setuptools.html)
+- **Waskom, M. et al.** (2024). _Seaborn: Statistical Data Visualization_. Recuperat de [https://seaborn.pydata.org/](https://seaborn.pydata.org/)
+- **The pandas development team.** (2024). _pandas documentation_. Recuperat de [https://pandas.pydata.org/docs/](https://pandas.pydata.org/docs/)
+- **Software Carpentry.** (n.d.). _Intermediate and Advanced Software Carpentry: Structuring Python Projects_. Recuperat de [https://intermediate-and-advanced-software-carpentry.readthedocs.io/en/latest/structuring-python.html](https://intermediate-and-advanced-software-carpentry.readthedocs.io/en/latest/structuring-python.html)
+- **DrivenData.** (n.d.). _Cookiecutter Data Science: A Logical, Reasonably Standardized Project Structure for Doing and Sharing Data Science Work_. Recuperat de [https://cookiecutter-data-science.drivendata.org/](https://cookiecutter-data-science.drivendata.org/)
+- **GitHub.** (2025). _Set up Git_. GitHub Docs. Recuperat de [https://docs.github.com/en/get-started/git-basics/set-up-git](https://docs.github.com/en/get-started/git-basics/set-up-git)
+- **Open Source Initiative.** (n.d.). _The MIT License_. Recuperat de [https://opensource.org/licenses/MIT](https://opensource.org/licenses/MIT)
+
+---
+
+**Autor:** Ayany Alvarado Graveran
+**Data:** Gener 2026
+**Llicència:** Aquest projecte es distribueix sota la llicència MIT. Vegeu el fitxer `LICENSE` per a més detalls.

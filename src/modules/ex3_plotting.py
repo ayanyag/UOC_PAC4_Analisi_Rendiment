@@ -10,10 +10,10 @@ Autor: Ayany Alvarado Graveran
 Data: Gener 2026
 """
 
+import os
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
-import os
 
 
 def save_plot(fig, filename: str):
@@ -62,6 +62,8 @@ def plot_evolution(df: pd.DataFrame) -> None:
         hue='Branca',
         style='Branca',
         markers=True,
+        dashes=False,
+        errorbar=None,
         ax=axes[0],
         palette="tab10"
     )
@@ -80,6 +82,8 @@ def plot_evolution(df: pd.DataFrame) -> None:
         y='Taxa rendiment',
         hue='Branca',
         markers=True,
+        dashes=False,
+        errorbar=None,
         ax=axes[1],
         palette="tab10"
     )
@@ -90,11 +94,11 @@ def plot_evolution(df: pd.DataFrame) -> None:
     )
     axes[1].set_ylabel("Taxa de Rendiment", fontsize=12)
     axes[1].set_xlabel("Curs Acadèmic", fontsize=12)
-    
+
     if axes[1].get_legend():
         axes[1].get_legend().remove()
 
-    plt.xticks(rotation=45)
+    plt.xticks()
     plt.tight_layout()
 
     # Desem la figura amb els dos gràfics.

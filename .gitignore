@@ -17,3 +17,8 @@ __pycache__/
 .idea/
 .DS_Store
 desktop.ini
+
+# --- EVIDÈNCIES GENERADES ---
+# Ignorem els gràfics i informes
+src/img/*.png
+src/report/*.json

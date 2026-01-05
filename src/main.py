@@ -9,8 +9,18 @@ Autor: Ayany Alvarado Graveran
 Data: Gener 2026
 """
 
+# Desactivem la comprovació de noms de mòduls per Pylint.
+# Justificació C0103: Pylint interpreta la ruta 'src/main.py' en Windows com un
+# nom de mòdul invàlid quan s'executa des de l'arrel.
+# pylint: disable=invalid-name
+
 import argparse
 import pandas as pd
+
+# Desactivem la comprovació d'importacions per Pylint.
+# Justificació E0401: Pylint no reconeix els mòduls personalitzats dins de
+# 'src/modules'.
+# pylint: disable=import-error
 from modules import ex1_loading as loading
 from modules import ex2_cleaning as cleaning
 from modules import ex3_plotting as plotting
@@ -48,7 +58,7 @@ def main() -> None:
     # EXERCICI 1: Exploració
     # Executem si triem 1 o si triem 5 (tots)
     # ---------------------------------------------------------
-    if args.exercise == 1 or args.exercise == 5:
+    if args.exercise in [1, 5]:
         print("Executant Exercici 1: Exploració de dades...")
 
         if args.exercise == 5:
@@ -80,30 +90,30 @@ def main() -> None:
     # Necessari per preparar les dades per als següents exercicis.
     # ---------------------------------------------------------
     if args.exercise in [2, 3, 4, 5]:
-        if args.exercise == 2 or args.exercise == 5:
+        if args.exercise in [2, 5]:
             print("Executant Exercici 2: Netegatge de dades...")
         else:
             print("Carregant i procesant dades necessàries...")
-        
+
         df_perf = loading.load_dataset("data/rendiment_estudiants.xlsx")
         df_drop = loading.load_dataset("data/taxa_abandonament.xlsx")
 
         df_merged = cleaning.perform_cleaning(df_perf, df_drop)
-    
+
     # ---------------------------------------------------------
     # EXERCICI 3: Visualització de dades
     # Executem si triem 3 o si triem 5 (tots)
     # ---------------------------------------------------------
-    if args.exercise == 3 or args.exercise == 5:
+    if args.exercise in [3, 5]:
         print("Executant Exercici 3: Visualització de dades...")
 
         plotting.perform_plotting(df_merged)
-    
+
     # ---------------------------------------------------------
     # EXERCICI 4: Anàlisi estadística
     # Executem si triem 4 o si triem 5 (tots)
     # ---------------------------------------------------------
-    if args.exercise == 4 or args.exercise == 5:
+    if args.exercise in [4, 5]:
         print("Executant Exercici 4: Anàlisi estadística...")
 
         analysis.analyze_dataset(df_merged)
