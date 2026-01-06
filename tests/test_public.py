@@ -8,6 +8,8 @@ from unittest import loader
 import testing_import as testing_import
 import ex1_loading_tests
 import ex2_cleaning_tests
+import ex3_plotting_tests
+import ex4_analysis_tests
 
 
 class TestPAC4(unittest.TestCase):
@@ -38,11 +40,15 @@ if __name__ == '__main__':
     suite = unittest.TestLoader().loadTestsFromTestCase(TestPAC4)
     suite_loading = loader.loadTestsFromTestCase(ex1_loading_tests.TestEx1Loading)
     suite_cleaning = loader.loadTestsFromTestCase(ex2_cleaning_tests.TestEx2Cleaning)
+    suite_plotting = loader.loadTestsFromTestCase(ex3_plotting_tests.TestEx3Plotting)
+    suit_analysis = loader.loadTestsFromTestCase(ex4_analysis_tests.TestEx4Analysis)
 
     master_suite = unittest.TestSuite([
         suite,
         suite_loading,
-        suite_cleaning
+        suite_cleaning,
+        suite_plotting,
+        suit_analysis
     ])
 
     runner = HTMLTestRunner(
