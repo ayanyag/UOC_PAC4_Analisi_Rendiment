@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Mòdul d'Entrada/Sortida (I/O) (Exercici 1).
+Mòdul de càrrega de dades (Exercici 1).
 
 Gestionem la selecció de fitxers, la càrrega de dades i l'exploració bàsica.
 
