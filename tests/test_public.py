@@ -8,7 +8,9 @@ Autor: Ayany Alvarado Graveran
 Data: Gener 2026
 """
 
+import os
 import unittest
+import getpass
 from HTMLTestRunner import HTMLTestRunner
 import ex1_loading_tests
 import ex2_cleaning_tests
@@ -49,17 +51,25 @@ if __name__ == '__main__':
         suit_analysis
     ])
 
+    # Creem la ruta per als informes
+    tests_dir = os.path.dirname(__file__)
+    reports_dir = os.path.join(tests_dir, "test_reports")
+    os.makedirs(reports_dir, exist_ok=True)
+
     runner = HTMLTestRunner(
         # Utilitzem caràcters HTML per a les vocals amb accents i salts de línia
         title="Informe de Validaci&oacute; PAC4",
         description=(
-            "Autor: Ayany Alvarado Graveran<br>"
             "Test autom&agrave;tic d'estructura, c&agrave;rrega, "
-            "neteja, visualitzaci&oacute; i an&agrave;lisi."
+            "neteja, visualitzaci&oacute; i an&agrave;lisi.<br>"
+            "Autor: Ayany Alvarado Graveran"
         ),
-        output="test_reports",
+        # Nom de l'usuari que executa els tests
+        tested_by=getpass.getuser(),
+        output=reports_dir,
         report_name="resultat_pac4",
-        open_in_browser=True
+        open_in_browser=True,
+        verbosity=2
     )
 
     # Executem
