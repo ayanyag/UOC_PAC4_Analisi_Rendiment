@@ -1,4 +1,8 @@
 # -*- coding: utf-8 -*-
+# Desactivem les advertències de Pylint per a aquest fitxer.
+# Justificació R0801: Permitem duplicació de codi en tests per
+# mantenir la claredat i independència de cada test.
+# pylint: disable=duplicate-code
 """
 Tests per al mòdul de visualització (Exercici 3).
 
@@ -11,7 +15,6 @@ import unittest
 import os
 import pandas as pd
 import matplotlib.pyplot as plt
-import seaborn as sns
 import _mypath
 from src.modules import ex3_plotting as plotting
 
@@ -23,15 +26,20 @@ class TestEx3Plotting(unittest.TestCase):
     def setUp(self):
         # Dades simulades per al gràfic
         self.df_mock_clean = pd.DataFrame({
-            'Curs Acadèmic': ['2019-20', '2020-21', '2021-22', '2019-20', '2020-21'],
+            'Curs Acadèmic': [
+                '2019-20', '2020-21', '2021-22', '2019-20', '2020-21'
+            ],
             'Branca': ['Ciències', 'Ciències', 'Ciències', 'Lletres', 'Lletres'],
             'Taxa rendiment': [0.8, 0.85, 0.9, 0.7, 0.75],
             '% Abandonament a primer curs': [0.15, 0.10, 0.05, 0.20, 0.18]
         })
-        
+
         # Definim rutes fitxer esperat
         self.img_dir = os.path.join(_mypath.libdir, "src", "img")
-        self.expected_file = os.path.join(self.img_dir, "evolucio_AlvaradoGraveranAyany.png")
+        self.expected_file = os.path.join(
+            self.img_dir,
+            "evolucio_AlvaradoGraveranAyany.png"
+        )
 
         # Ens movem a l'arrel del projecte per a tots els tests
         self.original_cwd = os.getcwd()

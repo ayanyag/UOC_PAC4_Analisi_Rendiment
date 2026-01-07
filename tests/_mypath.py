@@ -1,4 +1,14 @@
 # -*- coding: utf-8 -*-
+"""
+Mòdul de configuració de rutes (Pathing).
+Permet que els tests trobin el codi font a la carpeta 'src'
+sense necessitat d'instal·lar el paquet al sistema.
+
+Assignatura: Programació per a la Ciència de Dades - PAC4
+Autor: Ayany Alvarado Graveran
+Data: Gener 2026
+"""
+
 import os
 import sys
 

@@ -1,20 +1,43 @@
-# PAC 4: Anàlisi del Rendiment Acadèmic i Abandonament
+# PAC 4: Anàlisi del rendiment dels estudiants universitaris a Catalunya
 
-Paquet de programari per a l'anàlisi de dades universitàries (ETL,
-visualització i estadística).
+Aquest projecte implementa un pipeline per analitzar la relació entre el rendiment acadèmic i les taxes d'abandonament al Sistema Universitari a Catalunya.
+
+El sistema està dissenyat com un paquet de Python modular que permet:
+
+1.  **Ingesta de dades:** Càrrega de fitxers Excel.
+2.  **Neteja de dades:** Homogeneïtzació i fusió de datasets heterogenis.
+3.  **Visualització:** Generació de gràfics d'evolució temporal per branca de coneixement.
+4.  **Anàlisi estatística:** Càlcul de correlacions (Pearson), regressions lineals per detectar tendències i generació d'informes en format JSON.
+
+Aquest programari ha estat desenvolupat com a part de l'assignatura _Programació per a la Ciència de Dades_ de la UOC.
 
 ## Estructura del Projecte
 
-- **`src/`**: Codi font (`main.py` i carpeta `modules/`).
-  - `modules/`:
-    - `ex1_loading.py`: Gestió d'E/S i exploració de dades (Exercici 1).
-    - `ex2_cleaning.py`: Gestió de neteja de dades (Exercici 2).
-    - `ex3_plotting.py`: Gestió de visualització de dades (Exercici 3).
-    - `ex4_analysis.py`: Gestió d'anàlisi de dades (Exercici 4).
-- **`data/`**: Conté els fitxers Excel d'entrada.
-- **`tests/`**: Tests unitaris.
-- **`doc/`**: Documentació HTML generada.
-- **`screenshots/`**: captures d'evidència.
+El projecte segueix una arquitectura modular per separar responsabilitats:
+
+```text
+Programacio_Dades_PAC4/
+├── data/                  # Datasets d'entrada (.xlsx)
+├── doc/                   # Documentació generada automàticament (HTML)
+├── examples/              # Informe JSON proporcionat com a exemple
+├── screenshots/           # Evidències d'execució (Tests, Linting, Docs)
+├── src/
+│   ├── img/               # Gràfics (.png)
+│   ├── modules/           # Codi font modular
+│   │   ├── ex1_loading.py
+│   │   ├── ex2_cleaning.py
+│   │   ├── ex3_plotting.py
+│   │   └── ex4_analysis.py
+│   ├── report/            # Informes (.json)
+│   └── main.py            # Punt d'entrada
+├── tests/                 # Suite de Tests Unitarios i d'Integració
+├── .coverage
+├── .gitignore
+├── .pylintrc
+├── LICENSE                # Llicència d'ús
+├── README.md              # Documentació principal
+└── requirements.txt       # Dependències del projecte
+```
 
 ## Input Format
 
@@ -25,11 +48,19 @@ El programa requereix que els següents fitxers d'entrada estiguin ubicats a la 
 
 El format esperat és Excel (`.xlsx`) amb les estructures de columnes originals proporcionades a l'enunciat de la PAC.
 
-## Steps to Run the Program
+## Instal·lació i Requisits
 
-Seguiu aquests passos per instal·lar i executar el projecte en un entorn net.
+El projecte requereix Python 3.8+. Es recomana utilitzar un entorn virtual.
 
-### 1. Instal·lació de dependències
+### 1. Crear l'entorn virtual (opcional però recomanat):
+
+```
+python -m venv venv
+sourse venv/bin/activate  # En Linux/Mac
+.\venv\Scripts\activate   # En Windows
+```
+
+### 2. Instal·lar dependències:
 
 Des de l'arrel del projecte, executeu:
 
@@ -37,19 +68,26 @@ Des de l'arrel del projecte, executeu:
 pip install -r requirements.txt
 ```
 
-### 2. Execució
+### Guia d'ús
 
-Per executar tot el flux de treball (processament, gràfics i informe) utilitzeu
+Per executar tot el flux de treball (processament, gràfic i informe) utilitzeu
 la comanda general:
 
 ```
 python src/main.py
 ```
 
-Opcionalment, podeu executar exercicis específics:
+Opcionalment, podeu executar exercicis específics utilitzant el flag `-ex`:
 
-- Només gràfics: python src/main.py -ex 3
-- Ajuda i opcions: python src/main.py --help
+```
+python src/main.py -ex 3  # Executa només l'exercici 3
+```
+
+Per mostrar les opciones disponibles:
+
+```
+python src/main.py --help
+```
 
 ## Program Output
 
@@ -57,12 +95,12 @@ El programa generarà automàticament els següents fitxers de sortida:
 
 1. Gràfic d'evolució (.png):
 
-   - Ubicació: src/img/evolucio_AlvaradoGraveranAyany.png
+   - Ubicació: src/img/
    - Descripció: Dos subplots mostrant l'evolució temporal de l'abandonament
      i el rendiment per branques.
 
 2. Informe estadístic (.json):
-   - Ubicació: src/report/analisi_estadistic.json
+   - Ubicació: src/report/
    - Descripció: Fitxer JSON amb metadatos, estadístiques globals, anàlisi per
      branca (tendes) i rànquings.
 
@@ -70,22 +108,44 @@ El programa generarà automàticament els següents fitxers de sortida:
 
 Per validar el funcionament del codi i comprovar la cobertura:
 
-Executar tests:
+### Execució de Tests Unitaris:
+
+Per validar el codi s'utilitza la llibreria nativa `unittest`.
 
 ```
-coverage run -m unittest discover tests
+python tests/test_public.py
 ```
 
-Veure informe de cobertura:
+### Anàlisi de cobertura (coverage)
+
+Per verificar quin percentatge de codi està testejat:
 
 ```
-coverage report -m
+coverage run --source=src -m unittest discover -s tests -p "*_tests.py"
+coverage report -m --omit="src/main.py"
+```
+
+### Linting (Pylint)
+
+Per verificar l'adhesió a l'estàndard PEP 8:
+
+```
+pylint src/modules
 ```
 
 ## Documentació
 
 La documentació tècnica detallada del codi (docstrings) es troba disponible
 en format HTML a la carpeta doc/.
+
+## Decisions de dissny i arquitectura
+
+Durant el desenvolupament s'han pres les següents decisions:
+
+1. Cada exercici s'ha encapsulat en el seu propi mòdul (`loading`, `cleaning`, etc.). Això facilita el mantenimient i permet testejar cada exercici de forma aïllada.
+2. S'ha implementat un sistema de detecció de l'arrel del projecte (basat en `pathlib` i `os`) que garanteix que el codi funcioni independentment de des d'on s'executi la terminal.
+3. Per als tests de gràfics i anàlisis hem utilitzat dades simulades per assegurar que els tests són deterministes i ràpids.
+4. Hem auditat les dades amb un Notebook (s'inclou a la carpeta /modules) per tenir certessa del nom de les columnes i tipus de dades abans de fer el codi.
 
 ## Referències i Bibliografia
 

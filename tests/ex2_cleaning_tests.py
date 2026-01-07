@@ -1,4 +1,8 @@
 # -*- coding: utf-8 -*-
+# Desactivem les advertències de Pylint per a aquest fitxer.
+# Justificació R0801: Permitem duplicació de codi en tests per
+# mantenir la claredat i independència de cada test.
+# pylint: disable=duplicate-code
 """
 Tests per al mòdul de Neteja de Dades (Exercici 2).
 
@@ -9,7 +13,6 @@ Data: Gener 2026
 
 import unittest
 import pandas as pd
-import _mypath
 from src.modules import ex2_cleaning as cleaning
 
 
@@ -178,7 +181,10 @@ class TestEx2Cleaning(unittest.TestCase):
         self.assertIn('% Abandonament a primer curs', df_mock_merged.columns)
         # Verifiquem que els valors de mitjana.
         self.assertAlmostEqual(df_mock_merged['Taxa rendiment'].iloc[0], 0.85)
-        self.assertAlmostEqual(df_mock_merged['% Abandonament a primer curs'].iloc[0], 0.15)
+        self.assertAlmostEqual(
+            df_mock_merged['% Abandonament a primer curs'].iloc[0],
+            0.15
+        )
 
 
 if __name__ == '__main__':

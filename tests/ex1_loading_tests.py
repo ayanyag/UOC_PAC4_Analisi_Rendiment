@@ -1,4 +1,8 @@
 # -*- coding: utf-8 -*-
+# Desactivem les advertències de Pylint per a aquest fitxer.
+# Justificació R0801: Permitem duplicació de codi en tests per
+# mantenir la claredat i independència de cada test.
+# pylint: disable=duplicate-code
 """
 Tests per al mòdul de càrrega de dades (Exercici 1).
 
@@ -43,13 +47,18 @@ class TestEx1Loading(unittest.TestCase):
             'Crèdits ordinaris superats': [100, 120], 
             'Crèdits ordinaris matriculats': [120, 140]
         })
-    
+
 
     def test_get_dataset_path(self):
-        # Validem quan passem una ruta explicita
+        """
+        Validem quan passem una ruta explicita
+        """
         expected_path = "data/rendiment_estudiants.xlsx"
         result = loading.get_dataset_path(expected_path)
-        self.assertEqual(result, expected_path, "Hauria de retornar la mateixa ruta entrada.")
+        self.assertEqual(
+            result, expected_path,
+            "Hauria de retornar la mateixa ruta entrada."
+        )
         self.assertIsInstance(result, str)
 
 
@@ -59,7 +68,11 @@ class TestEx1Loading(unittest.TestCase):
         """
         # Utilitzem un fitxer que sabem que existeix amb _mypath per indicar
         # la ruta relativa.
-        path_real = os.path.join(_mypath.libdir, "data", "rendiment_estudiants.xlsx")
+        path_real = os.path.join(
+            _mypath.libdir,
+            "data",
+            "rendiment_estudiants.xlsx"
+        )
         df = loading.load_dataset(path_real)
         self.assertIsNotNone(df)
         self.assertFalse(df.empty, "El Excel no hauria d'estar buit.")
@@ -67,15 +80,17 @@ class TestEx1Loading(unittest.TestCase):
 
         # Validem en cas de ruta incorrecta
         df_error = loading.load_dataset("non_existent_file.xlsx")
-        self.assertTrue(df_error.empty, "Hauria de retornar un DF buit si falla.")
-    
+        self.assertTrue(
+            df_error.empty,
+            "Hauria de retornar un DF buit si falla."
+        )
+
 
     def test_perform_eda(self):
         """
         Validem que l'exploració es fa correctament.
         """
-        result = loading.perform_eda(self.df_mock)
-        self.assertIsNone(result)
+        loading.perform_eda(self.df_mock)
 
 
 if __name__ == '__main__':
