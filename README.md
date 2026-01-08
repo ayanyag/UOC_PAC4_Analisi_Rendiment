@@ -50,13 +50,13 @@ El format esperat és Excel (`.xlsx`) amb les estructures de columnes originals 
 
 ## Instal·lació i Requisits
 
-El projecte requereix Python 3.8+. Es recomana utilitzar un entorn virtual.
+El projecte requereix Python 3.8+ (Requerit per suport de f-strings i actualitzacions de seguretat). Es recomana utilitzar un entorn virtual (venv/conda).
 
 ### 1. Crear l'entorn virtual (opcional però recomanat):
 
 ```
 python -m venv venv
-sourse venv/bin/activate  # En Linux/Mac
+sourse ./venv/bin/activate  # En Linux/Mac
 .\venv\Scripts\activate   # En Windows
 ```
 
@@ -70,8 +70,7 @@ pip install -r requirements.txt
 
 ### Guia d'ús
 
-Per executar tot el flux de treball (processament, gràfic i informe) utilitzeu
-la comanda general:
+Per executar tot el flux de treball (processament, gràfic i informe) utilitzeu la comanda general:
 
 ```
 python src/main.py
@@ -96,13 +95,11 @@ El programa generarà automàticament els següents fitxers de sortida:
 1. Gràfic d'evolució (.png):
 
    - Ubicació: src/img/
-   - Descripció: Dos subplots mostrant l'evolució temporal de l'abandonament
-     i el rendiment per branques.
+   - Descripció: Dos subplots mostrant l'evolució temporal de l'abandonament i el rendiment per branques.
 
 2. Informe estadístic (.json):
    - Ubicació: src/report/
-   - Descripció: Fitxer JSON amb metadatos, estadístiques globals, anàlisi per
-     branca (tendes) i rànquings.
+   - Descripció: Fitxer JSON amb metadatos, estadístiques globals, anàlisi per branca (tendes) i rànquings.
 
 ## Testing & Coverage
 
@@ -135,8 +132,7 @@ pylint src/modules
 
 ## Documentació
 
-La documentació tècnica detallada del codi (docstrings) es troba disponible
-en format HTML a la carpeta doc/.
+La documentació tècnica detallada del codi (docstrings) es troba disponible en format HTML a la carpeta doc/.
 
 ## Decisions de dissny i arquitectura
 
@@ -145,7 +141,7 @@ Durant el desenvolupament s'han pres les següents decisions:
 1. Cada exercici s'ha encapsulat en el seu propi mòdul (`loading`, `cleaning`, etc.). Això facilita el mantenimient i permet testejar cada exercici de forma aïllada.
 2. S'ha implementat un sistema de detecció de l'arrel del projecte (basat en `pathlib` i `os`) que garanteix que el codi funcioni independentment de des d'on s'executi la terminal.
 3. Per als tests de gràfics i anàlisis hem utilitzat dades simulades per assegurar que els tests són deterministes i ràpids.
-4. Hem auditat les dades amb un Notebook (s'inclou a la carpeta /modules) per tenir certessa del nom de les columnes i tipus de dades abans de fer el codi.
+4. Hem auditat les dades amb un Notebook (s'inclou a la carpeta /src) per tenir certessa del nom de les columnes i tipus de dades abans de fer el codi.
 
 ## Referències i Bibliografia
 
