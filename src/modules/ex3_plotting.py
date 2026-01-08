@@ -16,13 +16,16 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 
 
-def save_plot(fig, filename: str):
+def save_plot(fig, filename: str) -> None:
     """
     Desem la figura al directori src/img creant-lo si no existeix.
 
     Args:
         fig: Figura de Matplotlib.
         filename (str): Nom del fitxer on desar la figura.
+
+    Returns:
+        None
     """
     # Creem la carpeta per emmagatzemar els gràfics.
     if not os.path.exists("src/img"):

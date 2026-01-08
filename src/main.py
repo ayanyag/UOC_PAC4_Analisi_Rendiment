@@ -32,6 +32,12 @@ def main() -> None:
     Funció principal.
 
     Coordinem de la càrrega, neteja i anàlisi segons l'argument -ex.
+
+    Args:
+        None: Gestiona els arguments internament via argparse.
+
+    Returns:
+        None
     """
     # Configurem de l'analitzador d'arguments.
     parser = argparse.ArgumentParser(
@@ -85,13 +91,13 @@ def main() -> None:
                 print("No s'ha pogut carregar cap dataset.")
 
     # ---------------------------------------------------------
-    # EXERCICI 2: Netegatge de dades i fusió
+    # EXERCICI 2: Netejatge de dades i fusió
     # Bloc comú. Executem si triem 2, 3, 4 o 5 (tots)
     # Necessari per preparar les dades per als següents exercicis.
     # ---------------------------------------------------------
     if args.exercise in [2, 3, 4, 5]:
         if args.exercise in [2, 5]:
-            print("Executant Exercici 2: Netegatge de dades...")
+            print("Executant Exercici 2: Netejatge de dades...")
         else:
             print("Carregant i procesant dades necessàries...")
 
