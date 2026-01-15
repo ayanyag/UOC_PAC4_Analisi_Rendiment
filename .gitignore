@@ -18,8 +18,12 @@ __pycache__/
 .DS_Store
 desktop.ini
 
+# --- TESTING I COBERTURA ---
+.coverage
+htmlcov/
+test_reports/
+
 # --- EVIDÈNCIES GENERADES ---
 # Ignorem els gràfics i informes
-src/img/*.png
-src/report/*.json
-tests_reports/*html
+# src/img/*.png
+# src/report/*.json
