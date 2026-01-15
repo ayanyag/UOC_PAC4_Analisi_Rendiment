@@ -55,14 +55,25 @@ El projecte requereix Python 3.8+ (Requerit per suport de f-strings i actualitza
 ### 1. Crear l'entorn virtual (opcional però recomanat):
 
 ```
+# Crear l'entorn
 python -m venv venv
+
+# Activar l'entorn
 sourse ./venv/bin/activate  # En Linux/Mac
-.\venv\Scripts\activate   # En Windows
+.\venv\Scripts\activate     # En Windows
 ```
 
 ### 2. Instal·lar dependències:
 
-Des de l'arrel del projecte, executeu:
+Disposeu de dues opcions per instal·lar el projecte.
+
+Opció A: Instal·lació com a Paquet. Aquesta opció instal·lar el projecte en mode editable i resoldre les dependències automàticament.
+
+```
+pip install -e
+```
+
+Opció B: Instal·lació Estàndard (Via requirements.txt). Des de l'arrel del projecte, executeu:
 
 ```
 pip install -r requirements.txt
@@ -156,6 +167,7 @@ Per al desenvolupament d'aquest paquet de programari s'han consultat les següen
 - **DrivenData.** (n.d.). _Cookiecutter Data Science: A Logical, Reasonably Standardized Project Structure for Doing and Sharing Data Science Work_. Recuperat de [https://cookiecutter-data-science.drivendata.org/](https://cookiecutter-data-science.drivendata.org/)
 - **GitHub.** (2025). _Set up Git_. GitHub Docs. Recuperat de [https://docs.github.com/en/get-started/git-basics/set-up-git](https://docs.github.com/en/get-started/git-basics/set-up-git)
 - **Open Source Initiative.** (n.d.). _The MIT License_. Recuperat de [https://opensource.org/licenses/MIT](https://opensource.org/licenses/MIT)
+- **Python Packaging Authority (PyPA).** (n.d.). Sample Project Module. GitHub Repository. Recuperat de https://github.com/pypa/sampleproject
 
 ---
 
