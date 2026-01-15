@@ -141,7 +141,7 @@ Durant el desenvolupament s'han pres les següents decisions:
 1. Cada exercici s'ha encapsulat en el seu propi mòdul (`loading`, `cleaning`, etc.). Això facilita el mantenimient i permet testejar cada exercici de forma aïllada.
 2. S'ha implementat un sistema de detecció de l'arrel del projecte (basat en `pathlib` i `os`) que garanteix que el codi funcioni independentment de des d'on s'executi la terminal.
 3. Per als tests de gràfics i anàlisis hem utilitzat dades simulades per assegurar que els tests són deterministes i ràpids.
-4. Hem auditat les dades amb un Notebook (s'inclou a la carpeta /src) per tenir certessa del nom de les columnes i tipus de dades abans de fer el codi.
+4. Hem realitzat una anàlisi exploratòria prèvia (s'inclou a la carpeta /src) per validar l'esquema de dades. Aqueste anàlisi ha permès detectar que el dataset d'Abandonament no contenia la columna 'Integrat S/N' requerida. Mitjançant l'anàlisi de valors únics, hem determinat que la columna 'Tipus de centre' n'era l'equivalent semàntic i s'ha procedit al seu mapatge automàtic per garantir la integritat del merge.
 
 ## Referències i Bibliografia
 

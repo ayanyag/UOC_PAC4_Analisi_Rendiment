@@ -25,6 +25,11 @@ def rename_columns(df: pd.DataFrame) -> pd.DataFrame:
     Returns:
         pd.DataFrame: Dataset amb els noms de les columnes normalitzats.
     """
+    # Hem analitzat el tipus de dades i valors únics de les columnes per
+    # determinar les que cal reanomenar. Hem identificat que la columna 'Tipus
+    # de centre' conté la informació equivalent (categorica) a 'Integrat S/N'
+    # en el dataset de rendiment acadèmic necessària per a l'agrupació pel que
+    # hem aplicat un reanomenament semàntic en lloc de sintàntic.
     column_mapping = {
         'Naturalesa universitat responsable': 'Tipus universitat',
         'Universitat Responsable': 'Universitat',
